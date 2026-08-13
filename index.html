@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Independence Day Surprise</title>
+    <style>
+        body { background-color: #004b23; color: white; font-family: sans-serif; text-align: center; padding: 20px; }
+        .box { background: white; color: #004b23; padding: 20px; border-radius: 15px; display: inline-block; box-shadow: 0px 4px 15px rgba(0,0,0,0.3); margin-top: 50px; }
+        .candle-container { margin: 30px 0; display: flex; justify-content: center; gap: 20px; }
+        .candle { font-size: 50px; cursor: pointer; transition: transform 0.2s; display: inline-block; }
+        .candle:hover { transform: scale(1.2); }
+        #surprise-msg { display: none; margin-top: 20px; }
+        h1 { color: #fff; text-shadow: 2px 2px 4px #000; }
+        .btn { background: #ff9933; color: white; border: none; padding: 10px 20px; font-size: 18px; border-radius: 5px; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>14 August — Independence Day 🇵🇰</h1>
+    
+    <div class="box">
+        <h2 id="instruction">Blow the 3 Candles 🕯️<br><small>Tap each candle to turn it off!</small></h2>
+        
+        <div class="candle-container">
+            <span class="candle" onclick="blowCandle(this)">🕯️</span>
+            <span class="candle" onclick="blowCandle(this)">🕯️</span>
+            <span class="candle" onclick="blowCandle(this)">🕯️</span>
+        </div>
+
+        <div id="surprise-msg">
+            <h2 style="color: #004b23;">🎉 Pakistan Zindabad! 🎉</h2>
+            <p>May Pakistan always shine brighter, and may every new day bring peace and happiness.</p>
+            <h3 id="sender-name">With Love, Your Friend 💚</h3>
+            <a id="whatsapp-share" href="#" class="btn">👉 Share on WhatsApp</a>
+        </div>
+    </div>
+
+    <script>
+        // URL se bhejnewale ka naam check karne ke liye logic
+        const urlParams = new URLSearchParams(window.location.search);
+        let name = urlParams.get('name') || "Your Friend";
+        document.getElementById('sender-name').innerText = "With Love, " + name + " 💚";
+
+        let blownCount = 0;
+
+        function blowCandle(element) {
+            if (element.innerText === "🕯️") {
+                element.innerText = "🪔"; // Candle bujh gayi (ya diye mein badal gayi)
+                element.style.opacity = "0.5";
+                blownCount++;
+                
+                if (blownCount === 3) {
+                    document.getElementById('instruction').style.display = 'none';
+                    document.getElementById('surprise-msg').style.display = 'block';
+                    
+                    // WhatsApp share link setup
+                    let currentUrl = window.location.href.split('?')[0];
+                    let whatsappText = encodeURIComponent("✨ " + name + " ne aapke liye ek makhsoos 14 August ka surprise bheja hai! Neche diye gaye link par click karein aur mombattiyan bujha kar check karein: " + currentUrl + "?name=" + name);
+                    document.getElementById('whatsapp-share').href = "https://whatsapp.com" + whatsappText;
+                }
+            }
+        }
+    </script>
+</body>
+</html>
